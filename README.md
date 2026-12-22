@@ -1,4 +1,4 @@
-# RepoGuard
+# SecGate
 
 A lightweight Python DevSecOps security scanner for detecting leaked secrets, insecure defaults, vulnerable dependencies, and misconfigurations before code is pushed.
 

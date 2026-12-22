@@ -1,16 +1,27 @@
-tool_name = "RepoGuard"
-version = "0.1.0"
+tool_name = "SecGate"
+version = "0.1.1"
 target_file = "samples/vulnerable_app.py"
 
 print(f"[{tool_name} v{version}] Scanning {target_file}...")
 
+line_number = 0
+findings = 0
+
 with open(target_file, "r", encoding="utf-8") as file:
     for line in file:
+        line_number = line_number + 1
+
         if "sk-" in line:
-            print("[HIGH] OpenAI API key leak detected!")
+            print(f"[HIGH] Line {line_number}: OpenAI API key leak detected!")
+            findings = findings + 1
         if "AKIA" in line:
-            print("[HIGH] AWS Access Key leak detected!")
+            print(f"[HIGH] Line {line_number}: AWS Access Key leak detected!")
+            findings = findings + 1
         if "ghp_" in line:
-            print("[HIGH] GitHub Token leak detected!")
+            print(f"[HIGH] Line {line_number}: GitHub Token leak detected!")
+            findings = findings + 1
         if "DEBUG = True" in line:
-            print("[MEDIUM] Debug mode is enabled!")
+            print(f"[MEDIUM] Line {line_number}: Debug mode is enabled!")
+            findings = findings + 1
+
+print(f"Scan complete. Total findings: {findings}")

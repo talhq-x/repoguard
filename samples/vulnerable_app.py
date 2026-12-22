@@ -1,4 +1,4 @@
-# Sample vulnerable app for testing RepoGuard
+# Sample vulnerable app for testing SecGate
 print("Starting web server...")
 
 OPENAI_API_KEY = "sk-proj-fake123456"
