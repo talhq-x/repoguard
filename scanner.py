@@ -1,6 +1,13 @@
+import sys
+
 tool_name = "SecGate"
-version = "0.1.1"
-target_file = "samples/vulnerable_app.py"
+version = "0.2.0"
+
+if len(sys.argv) < 2:
+    print("Usage: python scanner.py <file_path>")
+    sys.exit(1)
+
+target_file = sys.argv[1]
 
 print(f"[{tool_name} v{version}] Scanning {target_file}...")
 
