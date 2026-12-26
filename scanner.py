@@ -1,7 +1,40 @@
 import sys
 
-tool_name = "SecGate"
-version = "0.3.0"
+TOOL_NAME = "SecGate"
+VERSION = "0.4.0"
+
+RULES = [
+    {
+        "pattern": "sk-",
+        "severity": "HIGH",
+        "message": "OpenAI API key leak detected!",
+    },
+    {
+        "pattern": "AKIA",
+        "severity": "HIGH",
+        "message": "AWS Access Key leak detected!",
+    },
+    {
+        "pattern": "ghp_",
+        "severity": "HIGH",
+        "message": "GitHub Token leak detected!",
+    },
+    {
+        "pattern": "AIza",
+        "severity": "HIGH",
+        "message": "Google / Gemini API key leak detected!",
+    },
+    {
+        "pattern": "DEBUG = True",
+        "severity": "MEDIUM",
+        "message": "Debug mode is enabled!",
+    },
+    {
+        "pattern": "verify=False",
+        "severity": "MEDIUM",
+        "message": "SSL certificate verification disabled!",
+    },
+]
 
 
 def scan_file(target_file):
@@ -13,18 +46,10 @@ def scan_file(target_file):
             for line in file:
                 line_number = line_number + 1
 
-                if "sk-" in line:
-                    print(f"[HIGH] Line {line_number}: OpenAI API key leak detected!")
-                    findings = findings + 1
-                if "AKIA" in line:
-                    print(f"[HIGH] Line {line_number}: AWS Access Key leak detected!")
-                    findings = findings + 1
-                if "ghp_" in line:
-                    print(f"[HIGH] Line {line_number}: GitHub Token leak detected!")
-                    findings = findings + 1
-                if "DEBUG = True" in line:
-                    print(f"[MEDIUM] Line {line_number}: Debug mode is enabled!")
-                    findings = findings + 1
+                for rule in RULES:
+                    if rule["pattern"] in line:
+                        print(f"[{rule['severity']}] Line {line_number}: {rule['message']}")
+                        findings = findings + 1
     except FileNotFoundError:
         print(f"[ERROR] File not found: {target_file}")
         sys.exit(1)
@@ -41,6 +66,6 @@ if len(sys.argv) < 2:
 
 target_file = sys.argv[1]
 
-print(f"[{tool_name} v{version}] Scanning {target_file}...")
+print(f"[{TOOL_NAME} v{VERSION}] Scanning {target_file}...")
 total_findings = scan_file(target_file)
 print(f"Scan complete. Total findings: {total_findings}")
